@@ -6,7 +6,7 @@ jobs:
   local_seams:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@master
+      - uses: actions/checkout@v7
       - name: Create .env from secrets
         uses: SpicyPizza/create-envfile@v2
         with:
@@ -32,11 +32,11 @@ jobs:
           envkey_SMTP_PORT: ${{ secrets.SMTP_PORT }}
           envkey_TPEN_EMAIL_CC: ${{ secrets.TPEN_EMAIL_CC }}
       - name: Setup Node.js
-        uses: actions/setup-node@master
+        uses: actions/setup-node@v7
         with:
           node-version: "24"
       - name: Cache node modules
-        uses: actions/cache@master
+        uses: actions/cache@v6
         env:
           cache-name: cache-node-modules
         with:
@@ -55,7 +55,7 @@ jobs:
   integration_seams:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@master
+      - uses: actions/checkout@v7
       - name: Create .env from secrets
         uses: SpicyPizza/create-envfile@v2
         with:
@@ -81,11 +81,11 @@ jobs:
           envkey_SMTP_PORT: ${{ secrets.SMTP_PORT }}
           envkey_TPEN_EMAIL_CC: ${{ secrets.TPEN_EMAIL_CC }}
       - name: Setup Node.js
-        uses: actions/setup-node@master
+        uses: actions/setup-node@v7
         with:
           node-version: "24"
       - name: Cache node modules
-        uses: actions/cache@master
+        uses: actions/cache@v6
         env:
           cache-name: cache-node-modules
         with:
