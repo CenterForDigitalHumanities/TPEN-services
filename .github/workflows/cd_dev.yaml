@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: development
     steps:
-      - uses: actions/checkout@master
+      - uses: actions/checkout@v7
       - name: Create .env from secrets
         uses: SpicyPizza/create-envfile@v2
         with:
@@ -38,11 +38,11 @@ jobs:
           envkey_BRANCH: ${{ secrets.BRANCH }}
           envkey_TPENSTATIC: ${{ secrets.TPENSTATIC }}
       - name: Setup Node.js
-        uses: actions/setup-node@master
+        uses: actions/setup-node@v7
         with:
           node-version: "24"
       - name: Cache node modules
-        uses: actions/cache@master
+        uses: actions/cache@v6
         env:
           cache-name: cache-node-modules
         with:
@@ -67,7 +67,7 @@ jobs:
           - vlcdhp02
     runs-on: ${{ matrix.machines }}
     steps:
-      - uses: actions/checkout@master
+      - uses: actions/checkout@v7
       - name: Deploy the app on the server
         run: |
           if [[ ! -e /srv/node/logs/tpen3_services.txt ]]; then

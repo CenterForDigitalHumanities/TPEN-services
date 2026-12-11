@@ -28,7 +28,7 @@ jobs:
       - check_for_open_pr
     if: needs.check_for_open_pr.outputs.number == ''
     steps:
-      - uses: actions/checkout@master
+      - uses: actions/checkout@v7
       - name: Create .env from secrets
         uses: SpicyPizza/create-envfile@v2
         with:
@@ -50,11 +50,11 @@ jobs:
           envkey_AUDIENCE: ${{ secrets.AUDIENCE }}
           envkey_DOMAIN: ${{ secrets.DOMAIN }}
       - name: Setup Node.js
-        uses: actions/setup-node@master
+        uses: actions/setup-node@v7
         with:
           node-version: "24"
       - name: Cache node modules
-        uses: actions/cache@master
+        uses: actions/cache@v6
         env:
           cache-name: cache-node-modules
         with:
